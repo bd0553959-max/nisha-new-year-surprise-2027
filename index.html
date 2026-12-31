@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100918">
+<title>A Midnight Secret — For Nisha</title>
+<style>
+:root{--gold:#f5ce70;--gold2:#ffdf91;--ink:#100918;--cream:#fff8e9}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--cream);background:#100918}
+body{overflow:hidden}
+.screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px 20px;background:radial-gradient(ellipse at 50% 35%,#2b173c 0%,#160d20 47%,#09070d 100%);overflow:hidden}
+.screen.active{display:flex;animation:fadeIn .8s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.content{position:relative;z-index:2;width:min(100%,520px)}
+.eyebrow{font:700 11px/1.4 Arial,sans-serif;letter-spacing:2.5px;color:#f6df9b;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(34px,8vw,58px);line-height:1.08;margin:0 0 18px;font-weight:700;text-shadow:0 3px 24px #0008}
+.gold{color:var(--gold2);text-shadow:0 0 24px #f0bd5b55}
+.script{font-family:"Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:clamp(34px,9vw,48px);color:#f7ca67;margin:12px 0 4px;text-shadow:0 0 20px #f6c15a44}
+.sub{font:italic 14px Arial,sans-serif;color:#d4c6d7;margin:0 0 28px}
+button{border:1px solid #ffe09a;background:linear-gradient(135deg,#ffe39b,#eeb94c);color:#24152a;border-radius:999px;padding:14px 31px;font:700 14px Arial,sans-serif;letter-spacing:.2px;box-shadow:0 8px 30px #f3bd4b35;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 12px 36px #f3bd4b55}
+button:focus-visible,.envelope:focus-visible{outline:2px solid white;outline-offset:5px}
+#countNumber{font:700 clamp(100px,28vw,170px)/1 Arial,sans-serif;color:#ffe19a;text-shadow:0 0 35px #f4c65b88;animation:pulse .85s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.08);text-shadow:0 0 60px #ffdb7d}}
+.fireworks-screen{background:radial-gradient(ellipse at 50% 43%,#2c1b3d 0%,#160d20 55%,#09070d 100%)}
+#fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.year{font:700 clamp(62px,17vw,100px)/1 Arial,sans-serif;margin:10px 0 8px;color:#fffaf0;text-shadow:0 5px 24px #0009}
+.name-pill{display:inline-block;border:1px solid #e7d18d;border-radius:999px;padding:9px 22px;color:#ffe5a5;font:700 15px Arial,sans-serif;background:#17101dbb}
+.tap{font:11px Arial,sans-serif;letter-spacing:2px;color:#d9cbdc;margin-top:30px}
+.envelope{width:min(78vw,330px);height:190px;margin:22px auto 26px;position:relative;border:1px solid #a99575;border-radius:13px;background:linear-gradient(145deg,#281a31,#130d1d);box-shadow:0 14px 45px #0008;cursor:pointer;overflow:hidden;display:grid;place-items:center}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#594158 50%,transparent 50.7%),linear-gradient(215deg,transparent 49.5%,#493247 50%,transparent 50.7%);opacity:.65}
+.seal{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e6a0a0,#8d263c 70%);border:2px solid #f1d178;color:#ffe5a5;font:12px Georgia,serif;box-shadow:0 0 0 4px #241321,0 0 20px #f1c66a66;transition:transform .4s}
+.envelope:hover .seal{transform:scale(1.12) rotate(-8deg)}
+.envelope.opening .seal{transform:translateY(-100px) scale(.7);opacity:0}
+.letter-wrap{width:min(100%,560px);max-height:85vh;overflow:auto;text-align:left;padding:clamp(23px,6vw,42px);border:1px solid #c5a86b;border-radius:16px;background:linear-gradient(145deg,#fff7e8,#f4e4c8);color:#38263a;box-shadow:0 20px 65px #0009;position:relative}
+.letter-wrap:before{content:"";position:absolute;inset:8px;border:1px solid #d5bd8e;border-radius:10px;pointer-events:none}
+.letter-inner{position:relative;z-index:1;font-size:clamp(15px,3.8vw,18px);line-height:1.8}
+.letter-inner h2{font-size:clamp(25px,6vw,34px);color:#5a3045;margin:0 0 18px}
+.letter-inner p{margin:0 0 16px}
+.signature{font-weight:bold;margin-top:22px!important}
+.from{font-style:italic;color:#76546b;font-size:.9em}
+.letter-heart{color:#a53a54}
+@media(max-height:650px){.screen{padding-top:14px;padding-bottom:14px}.letter-wrap{max-height:88vh}.envelope{height:150px;margin:14px auto 18px}.tap{margin-top:20px}}
+</style>
+</head>
+<body>
+<section class="screen active" id="welcome">
+ <div class="content">
+  <div class="eyebrow">Sealed at midnight</div>
+  <h1>A midnight secret<br>is waiting for you</h1>
+  <div class="script">Dear Nisha</div>
+  <p class="sub">From me, with all my heart</p>
+  <button id="openSecret">Open Secret</button>
+ </div>
+</section>
+
+<section class="screen" id="countdown">
+ <div class="content">
+  <div class="eyebrow">A little moment before midnight</div>
+  <div id="countNumber">3</div>
+  <p class="sub">Make a wish...</p>
+ </div>
+</section>
+
+<section class="screen fireworks-screen" id="celebration">
+ <canvas id="fireworks"></canvas>
+ <div class="content">
+  <div class="eyebrow">The clock strikes twelve</div>
+  <h1 class="gold">Happy New Year</h1>
+  <div class="year">2027</div>
+  <div class="name-pill">Dear Nisha ✨</div>
+  <div class="tap">TAP TO CONTINUE</div>
+ </div>
+</section>
+
+<section class="screen" id="sealed">
+ <div class="content">
+  <div class="eyebrow">One more secret</div>
+  <h1 style="font-size:clamp(28px,7vw,40px)">A letter, sealed for you</h1>
+  <button class="envelope" id="envelope" aria-label="Open the sealed letter">
+   <span class="seal">2027</span>
+  </button>
+  <div class="tap">TAP THE ENVELOPE TO OPEN</div>
+ </div>
+</section>
+
+<section class="screen" id="letterScreen">
+ <div class="letter-wrap">
+  <div class="letter-inner">
+   <h2>Dear Nisha,</h2>
+   <p>Thank you for making 2026 unforgettable. May 2027 bring you endless smiles, peace, and every dream you deserve.And you’ll keep going like this with me in the coming days. I get angry quite easily, so you’ll have to handle me a little, And one more thing, the first day I see you in 2027, I’m going to beat you up!” 😂❤️</p>
+   <p class="signature">— Bapan</p>
+   <p class="from">From me, with all my heart.</p>
+  </div>
+ </div>
+</section>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id))}
+document.getElementById('openSecret').addEventListener('click',()=>{
+ show('countdown');let n=3;const out=document.getElementById('countNumber');out.textContent=n;
+ const timer=setInterval(()=>{n--;if(n>0){out.textContent=n}else{clearInterval(timer);show('celebration');startFireworks()}},1000);
+});
+document.getElementById('celebration').addEventListener('click',()=>show('sealed'));
+document.getElementById('envelope').addEventListener('click',function(){this.classList.add('opening');setTimeout(()=>show('letterScreen'),450)});
+
+// Lightweight canvas fireworks; no audio or replay controls.
+const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');let particles=[],raf=0;
+function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);resize();
+function burst(x,y){const colors=['#f8d77e','#f6a7b8','#c5a4e8','#fff0c0','#d6b6a0'];for(let i=0;i<42;i++){const a=Math.random()*Math.PI*2,sp=1+Math.random()*3.2;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:55+Math.random()*25,max:80,color:colors[Math.floor(Math.random()*colors.length)],r:1+Math.random()*1.8})}}
+let last=0;
+function animate(t){if(t-last>650){burst(innerWidth*(.16+Math.random()*.68),innerHeight*(.13+Math.random()*.52));last=t}
+ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.992;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;raf=requestAnimationFrame(animate)}
+function startFireworks(){if(!raf){burst(innerWidth*.25,innerHeight*.25);burst(innerWidth*.75,innerHeight*.3);animate(0)}}
+</script>
+</body>
+</html>
